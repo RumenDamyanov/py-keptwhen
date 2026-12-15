@@ -1,0 +1,80 @@
+[project]
+name = "keptwhen"
+version = "0.1.0"
+description = "Keep the capture time of a photo or video across a copy."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE.md"]
+requires-python = ">=3.13"
+authors = [{ name = "Rumen Damyanov", email = "contact@rumenx.com" }]
+keywords = ["exif", "photos", "video", "metadata", "datetime"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Environment :: Console",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+    "Programming Language :: Python :: 3.15",
+    "Topic :: Multimedia :: Graphics",
+]
+dependencies = ["piexif>=1.1.3"]
+
+[project.urls]
+Homepage = "https://github.com/RumenDamyanov/py-keptwhen"
+Documentation = "https://github.com/RumenDamyanov/py-keptwhen/wiki"
+Issues = "https://github.com/RumenDamyanov/py-keptwhen/issues"
+Changelog = "https://github.com/RumenDamyanov/py-keptwhen/blob/master/CHANGELOG.md"
+Funding = "https://liberapay.com/RumenX"
+
+[project.scripts]
+keptwhen = "keptwhen.cli:main"
+
+[dependency-groups]
+dev = [
+    "mypy>=1.14",
+    "pip-audit>=2.9",
+    "pytest>=8.3",
+    "pytest-cov>=6.0",
+    "ruff>=0.9",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+pythonpath = ["."]
+
+[tool.ruff]
+target-version = "py313"
+line-length = 100
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+
+[tool.mypy]
+python_version = "3.13"
+mypy_path = "src"
+packages = ["keptwhen"]
+disallow_untyped_defs = true
+warn_unused_ignores = true
+warn_redundant_casts = true
+strict_equality = true
+
+[[tool.mypy.overrides]]
+module = ["piexif", "piexif.*"]
+ignore_missing_imports = true
+
+[tool.coverage.run]
+source = ["keptwhen"]
+branch = true
+
+[tool.coverage.report]
+show_missing = true
+exclude_lines = ["if __name__ == .__main__.:"]

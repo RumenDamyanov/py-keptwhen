@@ -1,0 +1,24 @@
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+dist/
+build/
+
+# Coverage and wiki source
+htmlcov/
+coverage.xml
+.coverage
+wiki/
+.ai/
+.cursor/
+
+# IDE and OS
+.idea/
+.vscode/
+.DS_Store
+*.swp
